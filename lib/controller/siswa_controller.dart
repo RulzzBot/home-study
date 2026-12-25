@@ -10,12 +10,6 @@ class SiswaController extends GetxController{
   void onInit() {
     super.onInit();
     siswaList.assignAll(listSiswa);
-
-    print('Jumlah siswa: ${siswaList.length}');
-
-    for (var siswa in siswaList) {
-      print(siswa.nama);
-    }
   }
 
   final List<SiswaModel> listSiswa = [

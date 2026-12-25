@@ -16,7 +16,17 @@ class MainMenuPages extends StatelessWidget {
         index: controller.selectedIndex.value,
         children: controller.listPages,
       ),
+      floatingActionButton: controller.selectedIndex.value == 0 ?
+          FloatingActionButton(
+              onPressed:(){
+                controller.changePage(1);
+              },
+                child: Icon(Icons.add_outlined),
+          ) : null,
+      floatingActionButtonLocation:
+        FloatingActionButtonLocation.endFloat,
       bottomNavigationBar: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed, // 👈 PENTING: Mencegah BottomNavigationBar bermodel shifting saat 4 item
           selectedItemColor: Colors.blue.shade400,
           unselectedItemColor: Colors.grey,
           currentIndex: controller.selectedIndex.value,

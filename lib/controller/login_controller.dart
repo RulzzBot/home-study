@@ -13,7 +13,7 @@ class LoginController extends GetxController{
   var loginModel = Rxn<LoginModel>();
 
   void login() async{
-    if(txtUser.text.isEmpty && txtPass.text.isEmpty){
+    if(txtUser.text.isEmpty || txtPass.text.isEmpty){
       Get.snackbar('Error', 'Please input username and password');
     }else{
       try{
@@ -30,7 +30,7 @@ class LoginController extends GetxController{
           Get.offNamed(Routes.splashAnimated);
         }else{
           Get.snackbar('Error', 'Login Failed');
-        };
+        }
       }catch(err){
         Get.snackbar('Error', err.toString());
       }

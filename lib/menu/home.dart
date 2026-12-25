@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:splash_screen/controller/main_menu_controller.dart';
 import 'package:splash_screen/controller/siswa_controller.dart';
-import 'package:splash_screen/menu/update.dart';
 
 class Home extends StatelessWidget {
   Home({super.key});
 
-  final controller = Get.find<SiswaController>();
+  final controller = Get.put(SiswaController());
 
   @override
   Widget build(BuildContext context) {
@@ -104,8 +103,7 @@ class Home extends StatelessWidget {
                       );
                       if (pilihann == 'edit') {
                         controller.selectedSiswa.value = siswa;
-                        Get.find<MainMenuController>().changePage(2);
-                        print('Siswa dipilih: ${siswa.nama}');
+                        Get.put(MainMenuController()).changePage(2);
                       } else if (pilihann == 'hapus') {
                         controller.siswaList.removeAt(index);
                         Get.snackbar(
@@ -115,6 +113,10 @@ class Home extends StatelessWidget {
                       }
                     },
                     child: ListTile(
+                      onTap: () {
+                        controller.selectedSiswa.value = siswa;
+                        Get.put(MainMenuController()).changePage(2);
+                      },
                       leading: SizedBox(
                         width: 50,
                         height: 50,
@@ -124,7 +126,7 @@ class Home extends StatelessWidget {
                         ),
                       ),
                       title: Text(siswa.nama),
-                      subtitle: Text('Kelas ${siswa.kelas} - ${siswa.jurusan}'),
+                      subtitle: Text('Kelass ${siswa.kelas} - ${siswa.jurusan}'),
                       trailing: const Icon(Icons.arrow_forward_ios),
                     ),
                   ),

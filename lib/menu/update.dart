@@ -8,7 +8,7 @@ class Update extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<SiswaController>();
+    final controller = Get.put(SiswaController());
 
     return Scaffold(
       appBar: AppBar(

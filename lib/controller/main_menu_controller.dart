@@ -6,6 +6,8 @@ import 'package:splash_screen/menu/profile.dart';
 import 'package:splash_screen/menu/update.dart';
 
 class MainMenuController extends GetxController{
+  static MainMenuController get to => Get.find<MainMenuController>();
+
   final RxInt selectedIndex = 0.obs;
 
   final List<Widget> listPages = [
@@ -17,6 +19,5 @@ class MainMenuController extends GetxController{
 
   void changePage(int index) {
     selectedIndex.value = index;
-    print('Halaman Aktif: ${selectedIndex.value}');
   }
 }
