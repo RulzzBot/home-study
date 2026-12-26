@@ -103,7 +103,7 @@ class Home extends StatelessWidget {
                       );
                       if (pilihann == 'edit') {
                         controller.selectedSiswa.value = siswa;
-                        Get.put(MainMenuController()).changePage(2);
+                        Get.find<MainMenuController>().changePage(2);
                       } else if (pilihann == 'hapus') {
                         controller.siswaList.removeAt(index);
                         Get.snackbar(
@@ -115,7 +115,7 @@ class Home extends StatelessWidget {
                     child: ListTile(
                       onTap: () {
                         controller.selectedSiswa.value = siswa;
-                        Get.put(MainMenuController()).changePage(2);
+                        Get.find<MainMenuController>().changePage(2);
                       },
                       leading: SizedBox(
                         width: 50,

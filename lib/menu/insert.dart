@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:splash_screen/controller/siswa_controller.dart';
 
 class Insert extends StatelessWidget {
-  const Insert({super.key});
+  Insert({super.key});
+  final controller = Get.put(SiswaController());
 
   @override
   Widget build(BuildContext context) {
@@ -49,17 +52,24 @@ class Insert extends StatelessWidget {
                     Stack(
                       clipBehavior: Clip.none,
                       children: [
-                        Container(
-                          width: 120,
-                          height: 120,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFE3EBFF),
-                            shape: BoxShape.circle
-                          ),
-                          child: Icon(
-                            Icons.person_outline,
-                            size: 55,
-                            color: Color(0xFF5068E5),
+                        Obx(() => Container(
+                            width: 120,
+                            height: 120,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFE3EBFF),
+                              shape: BoxShape.circle
+                            ),
+                            child: ClipOval(
+                              child: controller.selectedImage.value != null ?
+                                  Image.file(
+                                    controller.selectedImage.value!,
+                                    fit: BoxFit.cover,
+                                  ) : Icon(
+                                Icons.person_outline,
+                                color: Color(0xFF5068E5),
+                                size: 60,
+                              )
+                            )
                           ),
                         ),
                         Positioned(
@@ -76,10 +86,14 @@ class Insert extends StatelessWidget {
                                   width: 2
                                 ),
                               ),
-                              child: Icon(
-                                Icons.camera_alt_outlined,
-                                color: Colors.white,
-                                size: 18,
+                              child: IconButton(
+                                padding: EdgeInsets.zero,
+                                onPressed: controller.pilihFoto,
+                                icon: Icon(
+                                  Icons.add_circle_outline,
+                                  color: Colors.white,
+                                  size: 18,
+                                ),
                               ),
                             )
                         )

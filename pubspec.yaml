@@ -39,6 +39,7 @@ dependencies:
   lottie:
   animated_splash_screen:
   simple_animations: ^5.3.0
+  image_picker: ^1.2.4
 
 dev_dependencies:
   flutter_test:
